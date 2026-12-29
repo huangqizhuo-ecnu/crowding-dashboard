@@ -373,10 +373,10 @@ select:focus, input[type="search"]:focus, button:focus-visible {
 
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 .swatch { display: inline-block; }
-.swatch-crowd { width: 16px; height: 2.5px; background: #1d4ed8; border-radius: 2px; }
-.swatch-mean { width: 16px; height: 2px; background: #dc2626; border-radius: 2px; }
+.swatch-crowd { width: 16px; height: 2.5px; background: #c81e1e; border-radius: 2px; }
+.swatch-close { width: 16px; height: 2.5px; background: #f59e0b; border-radius: 2px; }
+.swatch-mean { width: 16px; height: 2px; background: #64748b; border-radius: 2px; }
 .swatch-band { width: 16px; height: 0; border-top: 2px dashed #15803d; }
-.swatch-close { width: 16px; height: 2px; background: #7e22ce; border-radius: 2px; }
 .swatch-cursor { width: 2px; height: 12px; background: #6b339e; }
 .legend-unit { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 .range { font-size: 0.82rem; color: var(--muted); }
@@ -459,12 +459,41 @@ select:focus, input[type="search"]:focus, button:focus-visible {
   flex-shrink: 0;
 }
 
+.card-val-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5b6e82;
+  line-height: 1.2;
+}
+
 .card-val {
-  font-size: 1.12rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--blue);
+  color: #c81e1e;
   line-height: 1.25;
 }
+
+.card-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 4px 8px;
+  background: #f8fafc;
+  border: 1px solid #e6edf5;
+  border-radius: 5px;
+  font-size: 0.74rem;
+  color: #475569;
+}
+
+.card-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.card-legend .swatch { width: 13px; }
 
 .card-chg {
   font-size: 0.78rem;

@@ -155,10 +155,10 @@
 
       <div class="legend" aria-label="图表图例">
         <div class="legend-items">
-          <span class="legend-item"><i class="swatch swatch-crowd"></i><span id="legend-crowd-label">成交额占比 20日MA（左轴）</span></span>
+          <span class="legend-item"><i class="swatch swatch-crowd"></i><span id="legend-crowd-label">拥挤度：成交额占比 20日MA（左轴）</span></span>
+          <span class="legend-item"><i class="swatch swatch-close"></i>指数走势：收盘价（右轴）</span>
           <span class="legend-item"><i class="swatch swatch-mean"></i>扩展均值（左轴）</span>
           <span class="legend-item"><i class="swatch swatch-band"></i>上/下轨 均值±1σ（左轴）</span>
-          <span class="legend-item"><i class="swatch swatch-close"></i>指数收盘价（右轴）</span>
           <span class="legend-item"><i class="swatch swatch-cursor"></i>当前观察日</span>
         </div>
         <span id="range-info" class="range tabular">加载中…</span>
@@ -174,7 +174,7 @@
       <section class="method">
         <h3>数据与指标口径说明</h3>
         <p>1. <strong>核心拥挤度定义</strong>：日度成交金额占比（%）= 标的当日成交额 ÷ 全A当日总成交额 × 100。全A分母统一采用<strong>同花顺全A(沪深京)（883957.TI）</strong>日成交额，分子分母同源、同单位（元）。</p>
-        <p>2. <strong>平滑与通道口径</strong>：默认展示 <strong>20日移动平均（20日MA）</strong>以严格承接原周报体系，同时支持一键切换 <strong>5日MA（周度平滑）</strong>与<strong>日度原始值</strong>。扩展均值（红实线）及上下轨（绿虚线，均值 ± 1σ）基于近5年样本区间日度成交金额占比的扩展窗口计算。</p>
+        <p>2. <strong>平滑与通道口径</strong>：默认展示 <strong>20日移动平均（20日MA）</strong>以严格承接原周报体系，同时支持一键切换 <strong>5日MA（周度平滑）</strong>与<strong>日度原始值</strong>。图中<strong>红线</strong>表示拥挤度（成交额占比，左轴），<strong>橙线</strong>表示指数收盘价走势（右轴），<strong>灰实线</strong>与<strong>绿虚线</strong>分别为近5年日度成交额占比的扩展均值与均值 ± 1σ 上下轨。</p>
         <p>3. <strong>申万四象限口径</strong>：覆盖 32 个申万一级/拆分行业（30 个一级行业 + 将非银金融拆分为证券Ⅱ、保险Ⅱ）。横轴为当前拥挤度在近 5 年样本内的历史分位数，纵轴为观察日相对 5 个交易日前的绝对变动（百分点）。</p>
         <p>4. <strong>样本起始与交易日对齐</strong>：样本区间原则上为近 5 年；北证50（2022-04-29 起）、创新药（2022-10-21 起）、商业航天（2024-05-29 起）按实际发布历史起算。SSH黄金股票（931238.CSI）涉及港股交易日，已按 A 股全市场交易日严格内连接对齐，缺失日绝不填零。</p>
       </section>

@@ -672,14 +672,14 @@
       ctx.restore();
     };
 
-    // Draw right axis Close first (behind crowding) so crowding stands out
-    drawLine(closeArr, yR, 'rgba(126, 34, 206, 0.78)', 1.25);
-    // Draw ±1σ green dashed bands & red expanding mean
-    drawLine(upArr, yL, '#15803d', 1.1, [3, 3]);
-    drawLine(loArr, yL, '#15803d', 1.1, [3, 3]);
-    drawLine(meanArr, yL, '#dc2626', 1.25);
-    // Draw primary crowding line in crisp blue
-    drawLine(crowdArr, yL, '#1d4ed8', 1.6);
+    // Draw right axis Close first (vivid orange) so red crowding stands out clearly on top
+    drawLine(closeArr, yR, '#f59e0b', 1.45);
+    // Draw ±1σ green dashed bands & neutral slate expanding mean
+    drawLine(upArr, yL, '#15803d', 1.05, [3, 3]);
+    drawLine(loArr, yL, '#15803d', 1.05, [3, 3]);
+    drawLine(meanArr, yL, '#64748b', 1.2);
+    // Draw primary crowding line in crisp crimson red
+    drawLine(crowdArr, yL, '#c81e1e', 1.75);
 
     // Selected observation date vertical line
     const selLocal = getSeriesLocalIdx(series, state.dateIdx);
@@ -716,7 +716,7 @@
       if (hv !== null) {
         ctx.beginPath();
         ctx.arc(hx, yL(hv), 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#1d4ed8';
+        ctx.fillStyle = '#c81e1e';
         ctx.fill();
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 1.5;
@@ -797,7 +797,8 @@
   function renderSeriesGrid() {
     const items = getFilteredSeries();
     els.countInfo.textContent = `当前展示 ${items.length} / ${state.data.meta.ready_indices} 个标的`;
-    els.legendCrowdLabel.textContent = `${MA_LABELS[state.maKey]}（左轴）`;
+    els.legendCrowdLabel.textContent = `拥挤度：${MA_LABELS[state.maKey]}（左轴）`;
+    const shortMa = state.maKey === 'ma20' ? '20日MA' : (state.maKey === 'ma5' ? '5日MA' : '日度');
 
     const winStart = state.data.dates[getWindowStartGlobalIdx()];
     const curDate = state.data.dates[state.dateIdx];
@@ -832,9 +833,16 @@
             </div>
           </div>
           <div class="card-metrics tabular">
+            <div class="card-val-label">成交额占比 · ${shortMa}</div>
             <div class="card-val">${fmtPct(snap.val)}</div>
             <div class="card-chg ${wowCls}">周变动 ${fmtSigned(snap.wow, 3, 'pct')} · 收 ${fmtClose(snap.close)}</div>
           </div>
+        </div>
+        <div class="card-legend" aria-label="单图图例">
+          <span class="card-legend-item"><i class="swatch swatch-crowd"></i>拥挤度（${shortMa}，左轴）</span>
+          <span class="card-legend-item"><i class="swatch swatch-close"></i>指数走势（右轴）</span>
+          <span class="card-legend-item"><i class="swatch swatch-mean"></i>均值</span>
+          <span class="card-legend-item"><i class="swatch swatch-band"></i>±1σ</span>
         </div>
         <div class="canvas-wrap"><canvas aria-label="${series.name} 成交金额占比趋势图"></canvas></div>
       `;
