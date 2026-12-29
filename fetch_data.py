@@ -241,11 +241,12 @@ def fetch_hq_range(code, start_date, end_date, max_retries=2):
     return pd.DataFrame(columns=["day", "close", "amount"])
 
 
-def run_fetch(end_date=None, full=False, account_index=1, pause_sec=0.25, only_codes=None):
+def run_fetch(end_date=None, full=False, account_index=1, pause_sec=0.25, only_codes=None, stop_if_holiday=False):
     catalog = load_catalog()
     end_date = end_date or default_end_date()
     history_years = int(catalog.get("history_years", 5))
     hist_start = default_start_date(end_date, years=history_years)
+    bm_code = catalog["benchmark"]["code"]
 
     all_items = list_all_codes(catalog)
     if only_codes:
@@ -287,6 +288,9 @@ def run_fetch(end_date=None, full=False, account_index=1, pause_sec=0.25, only_c
                 if df.empty:
                     stats["empty"] += 1
                     print(f"[{idx:02d}/{len(all_items)}] {code:11s} {name:12s} | {mode} {fetch_start}~{end_date} | 无新增交易日")
+                    if stop_if_holiday and code == bm_code and mode == "增量":
+                        print("基准全A指数无新增交易日（今日休市或收盘数据尚未落地），提前结束以节省额度。")
+                        break
                 else:
                     n = cache.upsert_rows(code, name, df)
                     stats["updated"] += 1
@@ -325,8 +329,15 @@ def main():
     parser.add_argument("--full", action="store_true", help="忽略本地缓存最后日期，按5年窗口全量重拉")
     parser.add_argument("--account", type=int, default=1, help="若使用本地 ifind.txt，指定第几个账号（默认 1）")
     parser.add_argument("--pause", type=float, default=0.25, help="单次请求间隔秒数（默认 0.25）")
+    parser.add_argument("--stop-if-holiday", action="store_true", help="若基准全A增量返回空则立即跳过其余标的（节假日省额度）")
     args = parser.parse_args()
-    run_fetch(end_date=args.end_date, full=args.full, account_index=args.account, pause_sec=args.pause)
+    run_fetch(
+        end_date=args.end_date,
+        full=args.full,
+        account_index=args.account,
+        pause_sec=args.pause,
+        stop_if_holiday=args.stop_if_holiday,
+    )
 
 
 if __name__ == "__main__":

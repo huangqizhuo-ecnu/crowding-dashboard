@@ -4,6 +4,7 @@ __pycache__/
 *.log
 data/crowding_cache.sqlite
 data/backups/
+data/logs/
 data/*.xlsx
 .env
 ifind.txt
