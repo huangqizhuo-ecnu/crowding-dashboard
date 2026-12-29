@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A股成交金额占比拥挤度监测看板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell intro">
+      <div>
+        <h1>A股成交金额占比拥挤度监测看板</h1>
+        <p class="subtitle">基于同花顺全A(沪深京)总成交额 · 32个申万一级四象限 + 7个重要宽基 + 48个行业及主题（近5年日频）</p>
+      </div>
+      <div class="asof" aria-live="polite">
+        <span class="asof-label">数据截至</span>
+        <strong id="meta-through" class="tabular">正在加载</strong>
+        <span id="meta-published" class="asof-sub tabular">正在读取本地快照…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- KPI 概览条 -->
+    <section class="kpi-strip" aria-label="核心概览">
+      <div class="kpi-card">
+        <span class="kpi-label">全A日成交额（同花顺全A·沪深京）</span>
+        <strong id="kpi-all-a" class="kpi-val tabular">--</strong>
+        <span id="kpi-all-a-sub" class="kpi-sub tabular">--</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">申万一级四象限分布</span>
+        <strong id="kpi-quad-top" class="kpi-val tabular">--</strong>
+        <span id="kpi-quad-bot" class="kpi-sub tabular">--</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">最拥挤申万行业（历史分位最高）</span>
+        <strong id="kpi-hot" class="kpi-val kpi-up tabular">--</strong>
+        <span id="kpi-hot-sub" class="kpi-sub tabular">--</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">最冷清申万行业（历史分位最低）</span>
+        <strong id="kpi-cold" class="kpi-val kpi-down tabular">--</strong>
+        <span id="kpi-cold-sub" class="kpi-sub tabular">--</span>
+      </div>
+    </section>
+
+    <!-- 全局参数控制栏 -->
+    <section class="toolbar" aria-label="口径与筛选控制">
+      <div class="toolbar-row">
+        <div class="control-group">
+          <label>拥挤度口径</label>
+          <div class="pill-group" id="ma-switcher" role="group" aria-label="平滑窗口">
+            <button type="button" class="pill active" data-ma="ma20">20日MA（默认）</button>
+            <button type="button" class="pill" data-ma="ma5">5日MA（周度）</button>
+            <button type="button" class="pill" data-ma="share">日度原始</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="filter-date">观察交易日</label>
+          <select id="filter-date" disabled><option value="">最新交易日</option></select>
+          <button id="btn-latest" type="button" class="btn-secondary" disabled>回到最新</button>
+        </div>
+        <div class="control-group">
+          <label>时序区间</label>
+          <div class="pill-group" id="window-switcher" role="group" aria-label="图表显示区间">
+            <button type="button" class="pill active" data-win="all">近5年</button>
+            <button type="button" class="pill" data-win="3y">近3年</button>
+            <button type="button" class="pill" data-win="1y">近1年</button>
+            <button type="button" class="pill" data-win="ytd">今年以来</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-row toolbar-row-bottom">
+        <div class="control-group">
+          <label for="filter-group">板块分类</label>
+          <select id="filter-group" disabled><option value="">全部标的 (55)</option></select>
+        </div>
+        <div class="control-group">
+          <label for="filter-sort">排序方式</label>
+          <select id="filter-sort" disabled>
+            <option value="default">按原周报板块顺序</option>
+            <option value="pct_desc">历史分位数：高 → 低</option>
+            <option value="pct_asc">历史分位数：低 → 高</option>
+            <option value="wow_desc">周环比变动：高 → 低</option>
+            <option value="val_desc">成交额占比：高 → 低</option>
+          </select>
+        </div>
+        <div class="control-group search-group">
+          <label for="filter-search">关键词</label>
+          <input id="filter-search" type="search" placeholder="搜行业 / 宽基 / 代码…" disabled>
+        </div>
+        <div class="control-group">
+          <button id="btn-reset" type="button" class="btn-secondary" disabled>重置筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块一：申万一级行业拥挤度四象限图 -->
+    <section class="quad-section" aria-label="申万一级行业拥挤度四象限">
+      <div class="section-head">
+        <div>
+          <h2>一、申万一级行业拥挤度四象限</h2>
+          <p class="section-sub" id="quad-subtitle">横轴：近5年历史分位数（%）；纵轴：周度环比变动（T日 − T−5交易日，百分点）；点击任意散点或右侧行业行可直达下方详细曲线</p>
+        </div>
+        <div class="quad-filter-pills" id="quad-filter">
+          <button type="button" class="qpill active" data-quad="">全部 (32)</button>
+          <button type="button" class="qpill q-strong" data-quad="强者恒强">强者恒强</button>
+          <button type="button" class="qpill q-rebound" data-quad="底部回升">底部回升</button>
+          <button type="button" class="qpill q-fall" data-quad="高位回落">高位回落</button>
+          <button type="button" class="qpill q-watch" data-quad="重点关注">重点关注</button>
+        </div>
+      </div>
+
+      <div class="quad-layout">
+        <div class="quad-canvas-card">
+          <div class="quad-canvas-wrap">
+            <canvas id="quad-canvas" aria-label="申万一级行业拥挤度四象限散点图"></canvas>
+          </div>
+        </div>
+        <div class="quad-table-card">
+          <div class="quad-table-head">
+            <span>申万32行业速览</span>
+            <span id="quad-sum-note" class="tabular">--</span>
+          </div>
+          <div class="quad-table-scroll">
+            <table class="quad-table">
+              <thead>
+                <tr>
+                  <th>行业</th>
+                  <th class="num">占比</th>
+                  <th class="num">分位</th>
+                  <th class="num">周变动</th>
+                  <th>象限</th>
+                </tr>
+              </thead>
+              <tbody id="quad-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块二：宽基与重要行业情绪时序图 -->
+    <section class="series-section" aria-label="多指数成交金额占比时序图">
+      <div class="section-head series-head">
+        <div>
+          <h2>二、重要宽基、行业与主题成交金额占比趋势</h2>
+          <p class="section-sub">鼠标移至任意曲线上方可读取当日精确成交额占比、成交额（亿元）、扩展均值±1σ 与指数收盘价</p>
+        </div>
+        <div id="count-info" class="legend-unit tabular">共 -- 个标的</div>
+      </div>
+
+      <div class="legend" aria-label="图表图例">
+        <div class="legend-items">
+          <span class="legend-item"><i class="swatch swatch-crowd"></i><span id="legend-crowd-label">成交额占比 20日MA（左轴）</span></span>
+          <span class="legend-item"><i class="swatch swatch-mean"></i>扩展均值（左轴）</span>
+          <span class="legend-item"><i class="swatch swatch-band"></i>上/下轨 均值±1σ（左轴）</span>
+          <span class="legend-item"><i class="swatch swatch-close"></i>指数收盘价（右轴）</span>
+          <span class="legend-item"><i class="swatch swatch-cursor"></i>当前观察日</span>
+        </div>
+        <span id="range-info" class="range tabular">加载中…</span>
+      </div>
+
+      <div id="charts-grid" class="charts" aria-live="polite">
+        <div class="empty-state">正在读取成交金额占比快照…</div>
+      </div>
+    </section>
+
+    <!-- 底部标准文档区域 -->
+    <footer class="doc-footer">
+      <section class="method">
+        <h3>数据与指标口径说明</h3>
+        <p>1. <strong>核心拥挤度定义</strong>：日度成交金额占比（%）= 标的当日成交额 ÷ 全A当日总成交额 × 100。全A分母统一采用<strong>同花顺全A(沪深京)（883957.TI）</strong>日成交额，分子分母同源、同单位（元）。</p>
+        <p>2. <strong>平滑与通道口径</strong>：默认展示 <strong>20日移动平均（20日MA）</strong>以严格承接原周报体系，同时支持一键切换 <strong>5日MA（周度平滑）</strong>与<strong>日度原始值</strong>。扩展均值（红实线）及上下轨（绿虚线，均值 ± 1σ）基于近5年样本区间日度成交金额占比的扩展窗口计算。</p>
+        <p>3. <strong>申万四象限口径</strong>：覆盖 32 个申万一级/拆分行业（30 个一级行业 + 将非银金融拆分为证券Ⅱ、保险Ⅱ）。横轴为当前拥挤度在近 5 年样本内的历史分位数，纵轴为观察日相对 5 个交易日前的绝对变动（百分点）。</p>
+        <p>4. <strong>样本起始与交易日对齐</strong>：样本区间原则上为近 5 年；北证50（2022-04-29 起）、创新药（2022-10-21 起）、商业航天（2024-05-29 起）按实际发布历史起算。SSH黄金股票（931238.CSI）涉及港股交易日，已按 A 股全市场交易日严格内连接对齐，缺失日绝不填零。</p>
+      </section>
+
+      <section class="notice">
+        <h3>数据来源与每日更新机制</h3>
+        <p>全部 55 个监测指数及全A基准均来源于<strong>同花顺 iFinD（iFinDPy 日频收盘价与成交额）</strong>，本地通过 SQLite 缓存（<code>data/crowding_cache.sqlite</code>）实现按标的增量拉取与断点续跑。</p>
+        <p>每个交易日 15:30 收盘后，双击根目录下的 <code>收盘一键更新.bat</code>（即执行 <code>python update_daily.py --push</code>），即可自动增量拉取当日 56 条行情、重算指标并交叉校验、免密推送静态快照至 GitHub，由 GitHub Actions 自动刷新线上网页（约 30~60 秒生效，中国大陆免代理直连访问）。</p>
+      </section>
+
+      <section class="notice risk">
+        <h3>风险提示</h3>
+        <p>本看板仅用于 A 股宽基、行业与主题交易拥挤度的客观统计与研究跟踪，不构成任何证券投资建议。成交金额占比反映存量/增量资金在市场内部的相对集中度，高分位既可能对应主线趋势强化，也可能伴随短期交易过热与波动放大，请结合基本面景气与估值水平综合研判。</p>
+      </section>
+    </footer>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

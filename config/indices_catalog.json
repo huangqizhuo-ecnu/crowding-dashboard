@@ -1,0 +1,140 @@
+{
+  "benchmark": {
+    "code": "883957.TI",
+    "name": "同花顺全A(沪深京)",
+    "description": "全A市场总成交额分母（含沪深京三市A股）"
+  },
+  "history_years": 5,
+  "default_ma_window": 20,
+  "ma_windows": [1, 5, 20],
+  "sw1_quadrant_codes": [
+    "801010.SL", "801030.SL", "801040.SL", "801050.SL", "801080.SL",
+    "801110.SL", "801120.SL", "801130.SL", "801140.SL", "801150.SL",
+    "801160.SL", "801170.SL", "801180.SL", "801200.SL", "801210.SL",
+    "801230.SL", "801710.SL", "801720.SL", "801730.SL", "801740.SL",
+    "801750.SL", "801760.SL", "801770.SL", "801780.SL",
+    "801193.SL", "801194.SL",
+    "801880.SL", "801890.SL", "801950.SL", "801960.SL", "801970.SL",
+    "801980.SL"
+  ],
+  "groups": [
+    {
+      "id": "broad",
+      "section": "重要宽基情绪指标",
+      "subsection": "重要宽基",
+      "items": [
+        {"code": "000905.SH", "name": "中证500"},
+        {"code": "000906.SH", "name": "中证800"},
+        {"code": "000852.SH", "name": "中证1000"},
+        {"code": "399303.SZ", "name": "国证2000"},
+        {"code": "000688.SH", "name": "科创50"},
+        {"code": "000685.SH", "name": "科创芯片"},
+        {"code": "899050.BJ", "name": "北证50"}
+      ]
+    },
+    {
+      "id": "cycle",
+      "section": "重要行业情绪指标",
+      "subsection": "3.1 上游&中游周期",
+      "items": [
+        {"code": "801050.SL", "name": "有色金属"},
+        {"code": "801055.SL", "name": "工业金属"},
+        {"code": "801053.SL", "name": "贵金属"},
+        {"code": "931238.CSI", "name": "黄金股"},
+        {"code": "884215.TI", "name": "稀土指数"},
+        {"code": "801030.SL", "name": "基础化工"},
+        {"code": "801950.SL", "name": "煤炭"},
+        {"code": "801040.SL", "name": "钢铁"},
+        {"code": "801960.SL", "name": "石油石化"},
+        {"code": "801710.SL", "name": "建筑材料"}
+      ]
+    },
+    {
+      "id": "tmt",
+      "section": "重要行业情绪指标",
+      "subsection": "3.2 TMT",
+      "items": [
+        {"code": "801080.SL", "name": "电子"},
+        {"code": "801081.SL", "name": "半导体"},
+        {"code": "801760.SL", "name": "传媒"},
+        {"code": "801764.SL", "name": "游戏"},
+        {"code": "801750.SL", "name": "计算机"},
+        {"code": "801770.SL", "name": "通信"}
+      ]
+    },
+    {
+      "id": "finance",
+      "section": "重要行业情绪指标",
+      "subsection": "3.3 金融地产",
+      "items": [
+        {"code": "801780.SL", "name": "银行"},
+        {"code": "801194.SL", "name": "保险Ⅱ"},
+        {"code": "801193.SL", "name": "证券Ⅱ"},
+        {"code": "801180.SL", "name": "房地产"}
+      ]
+    },
+    {
+      "id": "tech_mfg",
+      "section": "重要行业情绪指标",
+      "subsection": "3.4 科技制造",
+      "items": [
+        {"code": "801740.SL", "name": "国防军工"},
+        {"code": "801730.SL", "name": "电力设备"},
+        {"code": "801731.SL", "name": "电机Ⅱ"},
+        {"code": "801737.SL", "name": "电池"},
+        {"code": "801890.SL", "name": "机械设备"}
+      ]
+    },
+    {
+      "id": "staples",
+      "section": "重要行业情绪指标",
+      "subsection": "3.5 必选消费",
+      "items": [
+        {"code": "801130.SL", "name": "纺织服饰"},
+        {"code": "801120.SL", "name": "食品饮料"},
+        {"code": "801150.SL", "name": "医药生物"},
+        {"code": "886015.TI", "name": "创新药"},
+        {"code": "801155.SL", "name": "中药"},
+        {"code": "801010.SL", "name": "农林牧渔"}
+      ]
+    },
+    {
+      "id": "discretionary",
+      "section": "重要行业情绪指标",
+      "subsection": "3.6 可选消费",
+      "items": [
+        {"code": "801980.SL", "name": "美容护理"},
+        {"code": "801880.SL", "name": "汽车"},
+        {"code": "801210.SL", "name": "社会服务"},
+        {"code": "801200.SL", "name": "商贸零售"},
+        {"code": "801140.SL", "name": "轻工制造"},
+        {"code": "801110.SL", "name": "家用电器"}
+      ]
+    },
+    {
+      "id": "public_service",
+      "section": "重要行业情绪指标",
+      "subsection": "3.7 公共服务",
+      "items": [
+        {"code": "801720.SL", "name": "建筑装饰"},
+        {"code": "801170.SL", "name": "交通运输"},
+        {"code": "801970.SL", "name": "环保"},
+        {"code": "801160.SL", "name": "公用事业"},
+        {"code": "801230.SL", "name": "综合"}
+      ]
+    },
+    {
+      "id": "theme",
+      "section": "重要行业情绪指标",
+      "subsection": "3.8 主题",
+      "items": [
+        {"code": "885728.TI", "name": "人工智能"},
+        {"code": "931783.CSI", "name": "智能驾驶"},
+        {"code": "H30590.CSI", "name": "机器人"},
+        {"code": "885800.TI", "name": "消费电子"},
+        {"code": "000998.CSI", "name": "中证TMT"},
+        {"code": "886078.TI", "name": "商业航天"}
+      ]
+    }
+  ]
+}
