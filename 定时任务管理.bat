@@ -1,5 +1,4 @@
 @echo off
-chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
 set "TASK_NAME=CrowdingDashboardDaily1700"
@@ -7,16 +6,16 @@ set "TASK_NAME=CrowdingDashboardDaily1700"
 :MENU
 cls
 echo ============================================================
-echo   Aè‚¡æˆäº¤é‡‘é¢å æ¯”æ‹¥æŒ¤åº¦çœ‹æ¿ - æ¯æ—¥ 17:00 è‡ªåŠ¨æ›´æ–°ç®¡ç†
+echo   A¹É³É½»½ð¶îÕ¼±ÈÓµ¼·¶È¿´°å - Ã¿ÈÕ 17:00 ×Ô¶¯¸üÐÂ¹ÜÀí
 echo ============================================================
-echo   [1] æŸ¥çœ‹å®šæ—¶ä»»åŠ¡å½“å‰çŠ¶æ€ä¸Žä¸‹æ¬¡è¿è¡Œæ—¶é—´
-echo   [2] æŸ¥çœ‹è‡ªåŠ¨æ›´æ–°æ—¥å¿—ï¼ˆæœ€è¿‘ 40 è¡Œï¼‰
-echo   [3] ç«‹å³åŽå°è¯•è·‘ä¸€æ¬¡è‡ªåŠ¨æ›´æ–°
-echo   [4] å¯ç”¨ / æ¢å¤ 17:00 è‡ªåŠ¨æ›´æ–°
-echo   [5] æš‚åœ / ç¦ç”¨ 17:00 è‡ªåŠ¨æ›´æ–°
-echo   [0] é€€å‡º
+echo   [1] ²é¿´¶¨Ê±ÈÎÎñµ±Ç°×´Ì¬ÓëÏÂ´ÎÔËÐÐÊ±¼ä
+echo   [2] ²é¿´×Ô¶¯¸üÐÂÈÕÖ¾£¨×î½ü 40 ÐÐ£©
+echo   [3] Á¢¼´ºóÌ¨ÊÔÅÜÒ»´Î×Ô¶¯¸üÐÂ
+echo   [4] ÆôÓÃ / »Ö¸´ 17:00 ×Ô¶¯¸üÐÂ
+echo   [5] ÔÝÍ£ / ½ûÓÃ 17:00 ×Ô¶¯¸üÐÂ
+echo   [0] ÍË³ö
 echo ============================================================
-set /p choice=è¯·è¾“å…¥åºå·å¹¶å›žè½¦ï¼š
+set /p choice=ÇëÊäÈëÐòºÅ²¢»Ø³µ£º
 
 if "%choice%"=="1" goto STATUS
 if "%choice%"=="2" goto LOG
@@ -38,7 +37,7 @@ echo.
 if exist "data\logs\auto_update.log" (
     powershell -NoProfile -Command "Get-Content -LiteralPath 'data\logs\auto_update.log' -Encoding UTF8 -Tail 40"
 ) else (
-    echo å°šæ— è‡ªåŠ¨æ›´æ–°æ—¥å¿—ã€‚
+    echo ÉÐÎÞ×Ô¶¯¸üÐÂÈÕÖ¾¡£
 )
 echo.
 pause
@@ -46,9 +45,9 @@ goto MENU
 
 :RUNNOW
 echo.
-echo æ­£åœ¨åŽå°è§¦å‘å®šæ—¶ä»»åŠ¡æ‰§è¡Œï¼ˆé™é»˜è¿è¡Œï¼Œç»“æžœå†™å…¥ data\logs\auto_update.logï¼‰...
+echo ÕýÔÚºóÌ¨´¥·¢¶¨Ê±ÈÎÎñÖ´ÐÐ£¨¾²Ä¬ÔËÐÐ£¬½á¹ûÐ´Èë data\logs\auto_update.log£©...
 powershell -NoProfile -Command "Start-ScheduledTask -TaskName '%TASK_NAME%'"
-echo å·²è§¦å‘ï¼ç­‰å¾…çº¦ 10~30 ç§’åŽå¯æŒ‰ [2] æŸ¥çœ‹è¿è¡Œæ—¥å¿—ã€‚
+echo ÒÑ´¥·¢£¡µÈ´ýÔ¼ 10~30 Ãëºó¿É°´ [2] ²é¿´ÔËÐÐÈÕÖ¾¡£
 echo.
 pause
 goto MENU
@@ -56,7 +55,7 @@ goto MENU
 :ENABLE
 echo.
 powershell -NoProfile -Command "Enable-ScheduledTask -TaskName '%TASK_NAME%' | Select-Object TaskName, State"
-echo å·²å¯ç”¨æ¯ä¸ªå·¥ä½œæ—¥ 17:00 è‡ªåŠ¨æ›´æ–°ã€‚
+echo ÒÑÆôÓÃÃ¿¸ö¹¤×÷ÈÕ 17:00 ×Ô¶¯¸üÐÂ¡£
 echo.
 pause
 goto MENU
@@ -64,7 +63,7 @@ goto MENU
 :DISABLE
 echo.
 powershell -NoProfile -Command "Disable-ScheduledTask -TaskName '%TASK_NAME%' | Select-Object TaskName, State"
-echo å·²æš‚åœè‡ªåŠ¨æ›´æ–°ï¼ˆå¯éšæ—¶æŒ‰ [4] é‡æ–°å¯ç”¨ï¼‰ã€‚
+echo ÒÑÔÝÍ£×Ô¶¯¸üÐÂ£¨¿ÉËæÊ±°´ [4] ÖØÐÂÆôÓÃ£©¡£
 echo.
 pause
 goto MENU
